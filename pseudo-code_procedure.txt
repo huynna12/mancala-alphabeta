@@ -1,0 +1,61 @@
+(* the minimax value of n, searched to depth d *)
+ fun minimax(n: node, d: int): int =
+   if leaf(n) or depth=0 return evaluate(n)
+   if n is a max node
+      v := L
+      for each child of n
+         v' := minimax (child,d-1)
+         if v' > v, v:= v'
+      return v
+   if n is a min node
+      v := W
+      for each child of n
+         v' := minimax (child,d-1)
+         if v' < v, v:= v'
+      return v
+
+
+(* the minimax value of n, searched to depth d.
+ * If the value is less than min, returns min.
+ * If greater than max, returns max. *)
+ fun minimax(n: node, d: int, min: int, max: int): int =
+   if leaf(n) or depth=0 return evaluate(n)
+   if n is a max node
+      v := min
+      for each child of n
+         v' := minimax (child,d-1,v,max)
+         if v' > v, v:= v'
+         if v > max return max
+      return v
+   if n is a min node
+      v := max
+      for each child of n
+         v' := minimax (child,d-1,min,v)
+         if v' < v, v:= v'
+         if v < min return min
+      return v
+
+
+function AlphaBeta(node, depth, alpha, beta, maximizingPlayer):
+
+    if depth == 0 or node is a terminal node:
+        return the heuristic value of node
+
+    if maximizingPlayer:
+        maxEval = -∞
+        for each child of node:
+            eval = AlphaBeta(child, depth - 1, alpha, beta, false)
+            maxEval = max(maxEval, eval)
+            alpha = max(alpha, eval)
+            if beta <= alpha:
+                break  # Beta cutoff (prune the branch)
+        return maxEval
+    else:
+        minEval = ∞
+        for each child of node:
+            eval = AlphaBeta(child, depth - 1, alpha, beta, true)
+            minEval = min(minEval, eval)
+            beta = min(beta, eval)
+            if beta <= alpha:
+                break  # Alpha cutoff (prune the branch)
+        return minEval
